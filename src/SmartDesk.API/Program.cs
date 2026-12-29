@@ -52,7 +52,7 @@ try
     builder.Services.AddAuthorization();
     builder.Services.AddCors(options => options.AddPolicy("Frontend", policy => policy.WithOrigins(builder.Configuration.GetSection("Cors:AllowedOrigins").Get<string[]>() ?? ["http://localhost:5173"]).AllowAnyHeader().AllowAnyMethod().AllowCredentials()));
     var app = builder.Build();
-    if (app.Environment.IsDevelopment() && !string.IsNullOrWhiteSpace(builder.Configuration.GetConnectionString("SmartDesk")))
+    if (app.Environment.IsDevelopment())
     {
         using var scope = app.Services.CreateScope();
         await DevelopmentDataSeeder.SeedAsync(scope.ServiceProvider.GetRequiredService<SmartDeskDbContext>(), builder.Configuration);

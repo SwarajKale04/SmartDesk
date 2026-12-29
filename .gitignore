@@ -6,3 +6,7 @@ node_modules/
 dist/
 .env
 appsettings.Development.json
+
+*.db
+*.db-wal
+*.db-shm

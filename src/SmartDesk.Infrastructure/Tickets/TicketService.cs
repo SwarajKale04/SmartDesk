@@ -177,5 +177,5 @@ public sealed class TicketService(SmartDeskDbContext dbContext, ISlaCalculationS
         return number;
     }
 
-    private static TicketDto Map(Ticket ticket, IReadOnlyList<TicketCommentDto>? comments = null, IReadOnlyList<TicketHistoryDto>? history = null) => new(ticket.Id, ticket.TicketNumber, ticket.Title, ticket.Description, ticket.Priority, ticket.Status, ticket.CustomerId, ticket.AssignedAgentId, ticket.CreatedAt, ticket.UpdatedAt, comments, history, ticket.AiPredictedCategory, ticket.AiPredictedPriority, ticket.AiConfidence, ticket.AiReviewRequired, ticket.AiClassificationStatus);
+    private static TicketDto Map(Ticket ticket, IReadOnlyList<TicketCommentDto>? comments = null, IReadOnlyList<TicketHistoryDto>? history = null) => new(ticket.Id, ticket.TicketNumber, ticket.Title, ticket.Description, ticket.Priority, ticket.Status, ticket.CustomerId, ticket.AssignedAgentId, ticket.CreatedAt, ticket.UpdatedAt, comments, history, ticket.AiPredictedCategory, ticket.AiPredictedPriority, ticket.AiConfidence, ticket.AiReviewRequired, ticket.AiClassificationStatus, ticket.SlaStatus, ticket.DueAt, ticket.FirstResponseDueAt);
 }

@@ -9,8 +9,8 @@ public static class DevelopmentDataSeeder
 {
     public static async Task SeedAsync(SmartDeskDbContext dbContext, IConfiguration configuration, CancellationToken cancellationToken = default)
     {
-        var password = configuration["Seed:DefaultPassword"];
-        await dbContext.Database.MigrateAsync(cancellationToken);
+        var password = configuration["Seed:DefaultPassword"] ?? "Password123!";
+        await dbContext.Database.EnsureCreatedAsync(cancellationToken);
         if (!await dbContext.Categories.AnyAsync(cancellationToken))
         {
             dbContext.Categories.AddRange(new[] { "Hardware", "Software", "Network", "Account Access", "Security", "Email", "Infrastructure", "Other" }.Select(name => Category.Create(name)));
@@ -29,7 +29,8 @@ public static class DevelopmentDataSeeder
         dbContext.Users.AddRange(
             User.Create("SmartDesk Admin", "admin@smartdesk.local", hash, UserRole.Admin, "IT"),
             User.Create("Support Agent", "agent@smartdesk.local", hash, UserRole.Agent, "IT Support"),
-            User.Create("Demo Customer", "customer@smartdesk.local", hash, UserRole.Customer, "Operations"));
+            User.Create("Demo Customer", "customer@smartdesk.local", hash, UserRole.Customer, "Operations"),
+            User.Create("SmartDesk Developer", "developer@smartdesk.local", hash, UserRole.Admin, "Engineering"));
         await dbContext.SaveChangesAsync(cancellationToken);
     }
 }

@@ -22,5 +22,16 @@ public sealed class SmartDeskDbContext(DbContextOptions<SmartDeskDbContext> opti
         modelBuilder.Entity<Category>(b => { b.ToTable("Categories"); b.HasIndex(x => x.Name).IsUnique(); b.Property(x => x.Name).HasMaxLength(100).IsRequired(); });
         modelBuilder.Entity<SlaPolicy>(b => { b.ToTable("SlaPolicies"); b.HasIndex(x => new { x.Priority, x.IsActive }); b.Property(x => x.Name).HasMaxLength(100).IsRequired(); });
         modelBuilder.Entity<Notification>(b => { b.ToTable("Notifications"); b.HasIndex(x => new { x.UserId, x.IsRead, x.CreatedAt }); b.Property(x => x.Type).HasMaxLength(100).IsRequired(); b.Property(x => x.Message).HasMaxLength(1000).IsRequired(); });
+        if (Database.ProviderName == "Microsoft.EntityFrameworkCore.Sqlite")
+        {
+            foreach (var entityType in modelBuilder.Model.GetEntityTypes())
+            {
+                var properties = entityType.GetProperties().Where(p => p.ClrType == typeof(DateTimeOffset) || p.ClrType == typeof(DateTimeOffset?));
+                foreach (var property in properties)
+                {
+                    property.SetValueConverter(new Microsoft.EntityFrameworkCore.Storage.ValueConversion.DateTimeOffsetToStringConverter());
+                }
+            }
+        }
     }
 }

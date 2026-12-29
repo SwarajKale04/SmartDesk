@@ -20,8 +20,8 @@ public static class DependencyInjection
     public static IServiceCollection AddInfrastructure(this IServiceCollection services, IConfiguration configuration)
     {
         var connectionString = configuration.GetConnectionString("SmartDesk");
-        var effectiveConnectionString = connectionString ?? "Server=(localdb)\\mssqllocaldb;Database=SmartDesk;Trusted_Connection=True;TrustServerCertificate=True";
-        services.AddDbContext<SmartDeskDbContext>(options => options.UseSqlServer(effectiveConnectionString));
+        var effectiveConnectionString = connectionString ?? "Data Source=SmartDesk.db";
+        services.AddDbContext<SmartDeskDbContext>(options => options.UseSqlite(effectiveConnectionString));
         services.AddOptions<JwtSettings>().Bind(configuration.GetSection(JwtSettings.SectionName));
         services.AddScoped<IAuthenticationService, AuthenticationService>();
         services.AddScoped<ITicketService, TicketService>();
